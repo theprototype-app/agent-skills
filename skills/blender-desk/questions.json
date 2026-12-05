@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "notes": "Intake for blender-desk. One round as one AskUserQuestion call; skip what the request or the scene already answers. The first option is the recommended default. Path B (live MCP) is never the default: show the WARNING section before setting it up.",
+  "start": "blender",
+  "rounds": {
+    "blender": {
+      "questions": [
+        { "id": "task", "q": "What should Blender do?", "options": ["Fix an imported model (size, axis, normals, tris)", "Edit an object from the scene", "Build a new prop in code", "Render a preview of a model"] },
+        { "id": "path", "q": "How should I drive Blender?", "options": ["Headless scripts you can read (recommended)", "Live Blender MCP (I've read the security warning)"],
+          "next": { "Live Blender MCP (I've read the security warning)": "mcp" } },
+        { "id": "device", "q": "Where must it run well?", "options": ["All devices (Quest/phone budget)", "Desktop only"] }
+      ]
+    },
+    "mcp": {
+      "questions": [
+        { "id": "machine", "q": "Is this a machine only you use, with no untrusted .blend files open?", "options": ["Yes, trusted and localhost only", "No: use headless scripts instead"] },
+        { "id": "review", "q": "Every execute_blender_code call is shown to you first. OK?", "options": ["Yes, show me each one", "Use headless scripts instead"] }
+      ]
+    }
+  }
+}

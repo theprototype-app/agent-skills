@@ -1,0 +1,38 @@
+---
+name: join-a-session
+description: Connects an agent to a live theprototype.app session from its link and sets the right role and etiquette (approval, view-only trap, action log). Use when given a session link (…/#ABCDE, with or without &invite=…) and asked to join or help build.
+---
+
+# Join a theprototype session
+
+**Goal:** be a well-behaved peer in someone's live scene: connected, with the right role, visible in their AI assistant log, and never
+surprising them.
+
+## Connect
+- Claude Code: `claude mcp add theprototype -- npx -y @theprototype/agent mcp '<link>'` (restart the session so the tools load).
+  Any MCP client: `npx -y @theprototype/agent mcp <link>`. In a page: `window.tpAgent` with `&agent` in the hash.
+- Read the contract once: https://theprototype.app/llms-full.txt (view-only trap, replication rules).
+- A plain link waits until the host presses **Approve**; tell the person to approve you. An invite link (`&invite=…`) joins directly with
+  the role it grants.
+
+## Check your role
+- `status().canEdit` (or the bridge's status tool). View-only: your edits are refused, so do not pretend they worked; ask the host for
+  edit access (it arrives as an offer: `pending_offers` → `accept_offer`).
+
+## Work like a good teammate
+- Start with `list_scene` + a `screenshot`; read a scene brief (`brief.md` / `*.tpbrief`) if there is one.
+- Say what you are about to do in one line before larger changes; ask before deleting or replacing things you didn't create.
+- Every tool call is one line in the AI assistant log with undo for everyone: keep calls meaningful (one object or one coherent group), not
+  hundreds of tiny edits.
+- Check visually after each step (`screenshot`), and report honestly: done / not done / what failed.
+- "Undo that" / "take that back": `undo_last` (`count` for several). It only undoes YOUR calls; if someone has since
+  changed the same objects it refuses and lists them: tell the person who changed what, never retry or undo by hand.
+- On the claude.ai connector the newer tools come as families with an `action`: `create_shape`, `edit_shape`,
+  `set_look`, `assets` (e.g. `set_look {"action": "material", "material": {…set_material's fields…}}`); `undo_last`
+  is its own tool.
+- Leave cleanly (`leave`) when finished; don't idle in a session.
+
+## Pitfalls
+- Edits made while view-only stay local and vanish: always check the role first.
+- Don't spam objects into the scene origin: place things where they belong (ground height, near related objects).
+- Late joiners must see the same scene: use the app's tools, never local-only hacks.

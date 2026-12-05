@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "notes": "Intake for make-a-video. One round, asked as one AskUserQuestion call; skip any question the request or brief.md already answers. The first option is the recommended default. 'Other' is always allowed (GSAP goes there: only if the person asks for it).",
+  "start": "video",
+  "rounds": {
+    "video": {
+      "questions": [
+        { "id": "kind", "q": "What kind of video?", "options": ["Title card (3-5 s)", "Lower third / name tag", "Short explainer (15-60 s)", "Trailer over scene footage"],
+          "next": { "Trailer over scene footage": "footage" } },
+        { "id": "format", "q": "Shape?", "options": ["16:9 (1920×1080)", "9:16 phone (1080×1920)", "Square (1080×1080)"] },
+        { "id": "background", "q": "Background?", "options": ["Solid colour from the brief", "Transparent (overlay on the scene)", "Scene footage behind it"],
+          "next": { "Scene footage behind it": "footage" } },
+        { "id": "motion", "q": "Animation style?", "options": ["CSS / Web Animations (default)", "three.js 3D", "Match a reference I'll share"] }
+      ]
+    },
+    "footage": {
+      "questions": [
+        { "id": "source", "q": "Where do the scene frames come from?", "options": ["I'll record it (Tools > Recording…)", "Export video (when available)", "A file I already have"] },
+        { "id": "audio", "q": "Keep the footage's sound?", "options": ["No, silent", "Yes"] }
+      ]
+    }
+  }
+}

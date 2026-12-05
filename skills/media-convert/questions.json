@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "notes": "Intake for media-convert. One round as one AskUserQuestion call; skip what the request, the probe or brief.md (devices) already answers. The first option is the recommended default.",
+  "start": "convert",
+  "rounds": {
+    "convert": {
+      "questions": [
+        { "id": "purpose", "q": "What is the file for?", "options": ["A clip in the scene", "A sound in the scene", "A loop (GIF / WebP)", "Sharing outside the app"],
+          "next": { "Sharing outside the app": "share" } },
+        { "id": "devices", "q": "Where will the scene run?", "options": ["All (desktop, Quest, phones)", "Desktop only", "Quest and phones"] },
+        { "id": "alpha", "q": "Does it need a transparent background?", "options": ["No", "Yes (overlay)"] },
+        { "id": "audio", "q": "Its sound?", "options": ["Keep, normalised", "Remove it", "Keep as is"] }
+      ]
+    },
+    "share": {
+      "questions": [
+        { "id": "shape", "q": "Shape for sharing?", "options": ["16:9 as recorded", "9:16 for phones", "Both"] },
+        { "id": "trim", "q": "Trim it?", "options": ["Keep it all", "I'll give start and end seconds"] }
+      ]
+    }
+  }
+}

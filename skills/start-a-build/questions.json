@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "notes": "Branching intake for start-a-build. Ask one round at a time (max 4 questions per round, 2-4 options each, an 'Other' is always allowed). Skip any question the scene or brief already answers. The first option is the recommended default. 'next' picks the follow-up round from an answer; rounds can chain.",
+  "start": "basics",
+  "rounds": {
+    "basics": {
+      "questions": [
+        { "id": "kind", "q": "What are you making?", "options": ["Game", "Interactive demo / toy", "Blockout (greybox) level", "Architecture / room", "Product or design mockup", "Animation / video"],
+          "next": { "Game": "game", "Interactive demo / toy": "demo", "Blockout (greybox) level": "blockout", "Architecture / room": "archviz", "Product or design mockup": "product", "Animation / video": "animation" } },
+        { "id": "dimension", "q": "2D or 3D?", "options": ["3D", "2D side-on", "2D top-down"], "next": { "2D side-on": "twod", "2D top-down": "twod" } },
+        { "id": "devices", "q": "Where will it be used?", "options": ["Desktop", "Phone", "Quest VR", "All of them"], "multi": true, "next": { "Quest VR": "vr", "All of them": "vr" } }
+      ]
+    },
+    "game": {
+      "questions": [
+        { "id": "genre", "q": "What kind of game?", "options": ["Platformer / obby", "Racing", "Puzzle", "Shooter / arena", "Exploration / adventure", "Party / minigames"] },
+        { "id": "players", "q": "How many players?", "options": ["Solo", "2-4 together", "More, drop-in"], "next": { "2-4 together": "multiplayer", "More, drop-in": "multiplayer" } },
+        { "id": "loop", "q": "The core loop in one line (e.g. 'jump between platforms to collect stars before the timer ends')", "free": true },
+        { "id": "length", "q": "How long is one round?", "options": ["Under 2 minutes", "5-10 minutes", "Open-ended"] }
+      ],
+      "then": "look"
+    },
+    "multiplayer": {
+      "questions": [
+        { "id": "mode", "q": "Together how?", "options": ["Co-op", "Versus", "Teams", "Everyone for themselves"] },
+        { "id": "join", "q": "Can people join mid-game?", "options": ["Yes, drop in any time", "Only between rounds"] }
+      ]
+    },
+    "demo": {
+      "questions": [
+        { "id": "centrepiece", "q": "What's the one thing it shows off?", "free": true },
+        { "id": "interaction", "q": "How do people interact?", "options": ["Grab and throw", "Click / tap things", "Sliders and buttons", "Just look around"] }
+      ],
+      "then": "look"
+    },
+    "blockout": {
+      "questions": [
+        { "id": "genre", "q": "For what kind of game?", "options": ["Platformer / obby", "Shooter / arena", "Racing track", "Exploration", "Puzzle rooms"] },
+        { "id": "controller", "q": "Player movement?", "options": ["First person", "Third person", "Vehicle", "Top-down"] },
+        { "id": "size", "q": "How big?", "options": ["A 2-minute route", "One arena", "A small open area"] }
+      ]
+    },
+    "archviz": {
+      "questions": [
+        { "id": "space", "q": "What space?", "options": ["One room", "A flat / house", "A building exterior", "A public space"] },
+        { "id": "source", "q": "Do you have dimensions?", "options": ["I'll type measurements", "I have a floor plan image", "Rough is fine"], "next": { "I have a floor plan image": "floorplan" } },
+        { "id": "output", "q": "What do you need at the end?", "options": ["Walk around it myself", "Screenshots", "A video walkthrough", "Show it in VR"] }
+      ],
+      "then": "look"
+    },
+    "floorplan": {
+      "questions": [
+        { "id": "scale", "q": "Which wall length do you know (e.g. 'living room long wall = 5.2 m')?", "free": true }
+      ]
+    },
+    "product": {
+      "questions": [
+        { "id": "model", "q": "Where does the product come from?", "options": ["I have a 3D file", "Generate it from images", "Build it from shapes"] },
+        { "id": "variants", "q": "Variants to show?", "options": ["None", "Colours", "Materials", "Configurations"] },
+        { "id": "output", "q": "Final output?", "options": ["Turntable video", "Website scroll section", "Interactive viewer", "Stills"] }
+      ],
+      "then": "look"
+    },
+    "animation": {
+      "questions": [
+        { "id": "subject", "q": "What's in it?", "options": ["Characters", "Camera fly-through", "Objects / motion graphics", "A mix"] },
+        { "id": "length", "q": "How long?", "options": ["Under 15 s", "15-60 s", "Longer"] },
+        { "id": "format", "q": "Format?", "options": ["16:9 video", "9:16 phone video", "Square", "GIF / loop"] }
+      ],
+      "then": "look"
+    },
+    "twod": {
+      "questions": [
+        { "id": "art", "q": "Art style?", "options": ["Pixel art", "Flat vector", "Hand-drawn look"], "next": { "Pixel art": "pixel" } },
+        { "id": "physics", "q": "Physics?", "options": ["Yes (jumping, falling)", "No (puzzle / board)"] }
+      ],
+      "requires": "2D mode (when available); until then build it in 3D with an orthographic camera"
+    },
+    "pixel": {
+      "questions": [
+        { "id": "tile", "q": "Sprite / tile size?", "options": ["16 px", "32 px", "48 px", "64 px"] },
+        { "id": "dirs", "q": "Character directions?", "options": ["1 (side-on)", "4", "8"] }
+      ]
+    },
+    "vr": {
+      "questions": [
+        { "id": "stance", "q": "In VR, people will mostly be…", "options": ["Standing, room-scale", "Seated", "Both"] },
+        { "id": "comfort", "q": "Movement comfort?", "options": ["Teleport", "Smooth with vignette", "Let the player choose"] }
+      ]
+    },
+    "look": {
+      "questions": [
+        { "id": "style", "q": "Look and feel?", "options": ["Low-poly", "Realistic", "Toon", "Match a reference I'll share"] },
+        { "id": "scope", "q": "Size of the first version?", "options": ["A quick sketch", "An afternoon", "A real project"] }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "notes": "Intake for math-explainer. One round as one AskUserQuestion call; skip what the request or brief.md already answers. The first option is the recommended default.",
+  "start": "explain",
+  "rounds": {
+    "explain": {
+      "questions": [
+        { "id": "idea", "q": "The one idea to show, in a sentence (e.g. 'why the area of a circle is πr²')", "free": true },
+        { "id": "audience", "q": "Who is it for?", "options": ["School (age 11-16)", "University", "General public", "Kids under 11"] },
+        { "id": "length", "q": "How long?", "options": ["About 15 s", "30-40 s", "Under 10 s (a loop)"] },
+        { "id": "look", "q": "How should it sit in the scene?", "options": ["Transparent, floating over the scene", "On a board (solid background)", "A still image of the final frame"] }
+      ]
+    }
+  }
+}
