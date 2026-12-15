@@ -9,7 +9,7 @@ description: Ready-made wiring for the game rules people ask for most — collec
 
 ## Before you start
 - `status`: you can edit (a viewer can only look) and nobody is in Play mid-round you would break.
-- `list_scene` for real uuids; `undo_last {checkpoint: "before game"}` so one call can take it all back.
+- `list_scene` for real uuids; `history {action: "checkpoint", name: "before game"}` so one call can take it all back.
 - `describe_node_types` for the nodes a recipe names, before wiring edges (sockets have exact names).
 
 ## The rules every recipe follows
@@ -75,7 +75,7 @@ same for every player (shared clock + replicated pulses), so nobody has to press
 - `validate_scene` → `ok: true`, or only warnings you can explain.
 - `playtest` → the events you expect in `fired`, the HUD values right, `errors` empty.
 - `logs` → no new errors.
-- Wrong? `undo_last {restore: "before game"}` (the host may be asked to allow it).
+- Wrong? `history {action: "restore", name: "before game"}` (the host may be asked to allow it).
 
 ## Pitfalls
 - A playtest runs in YOUR page's Play only; people in the session see the replicated results (a collected gem hides

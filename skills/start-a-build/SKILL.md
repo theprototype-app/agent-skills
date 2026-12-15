@@ -24,7 +24,7 @@ and leave them with a concrete first step already done and the next 3-5 steps pr
 - If the person says "just start" or "you decide", take the recommended defaults, say which, and go.
 
 ## Write the scene brief
-Create `brief.md` in the Explorer (with `import_file` *when available*; otherwise ask the person to paste it into a note):
+Create `brief.md` in the Explorer (with `import_asset` *when available*; otherwise ask the person to paste it into a note):
 ```
 # <working title>
 Kind: <kind> · <2D/3D> · devices: <…> · audience: <…>
@@ -43,7 +43,7 @@ Every later step should respect the brief; update it when the person changes dir
 - **Blockout level:** grid + metrics → main path → landmarks and sightlines → playtest walk → hand-off notes.
 - **Architecture / archviz:** real dimensions (measure tools) → walls, openings, floors → materials → light and sky → camera path / screenshots / video export.
 - **Product / design mockup:** stage + studio light → the product (import or generate) → variants (colours, materials) → turntable or scroll section export.
-- **2D:** *when available*: 2D scene template → sprites / tiles (pixel-art-with-pixling) → 2D physics → a short level.
+- **2D:** *when available* (roadmap 64): 2D scene template → sprites / tiles (pixel-art-with-pixling) → 2D physics → a short level.
 - **Animation / video:** characters + clips → timeline shots → camera → render.
 
 ## Check your work

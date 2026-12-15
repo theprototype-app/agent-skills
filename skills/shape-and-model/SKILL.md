@@ -23,7 +23,7 @@ one undo step per request.
 | a change to part of a mesh: raise the top, inset a panel, bevel an edge | `edit_mesh` |
 | a shape none of these make | `create_mesh` with vertices and faces |
 | a part that turns at a joint: a nodding head, a tilting lamp, a door on its hinge | `set_pivot` (`at` the joint), then rotate it |
-| several parts that swing together about one point | `create_pivot` (`objects`, `at`), then rotate the returned `groupUuid` |
+| several parts that swing together about one point | `set_pivot` with `group: true` (`objects`, `at`), then rotate the returned `groupUuid` |
 
 ## Steps
 1. Size from the scene: read nearby objects (a table top's height, a door's width) and use metres, Y up.

@@ -9,11 +9,11 @@ description: Designs a small floating toolbox panel so a tool on the agent's mac
 puts the result into the scene; you run the tool on your machine.
 
 ## Check what the app supports
-- *When available* (agent panels): open a declared panel (JSON spec) and receive its events. Look for a panel tool in
-  `tools()` / the MCP tool list (e.g. `open_panel`, `update_panel`). If it exists, read its schema and follow it exactly; the spec below is
+- *When available* (roadmap 67 "Agent panels"): open a declared panel (JSON spec) and receive its events. Look for a panel tool in
+  `tools()` / the MCP tool list (e.g. `panels` with `action: "open"` or `"update"`). If it exists, read its schema and follow it exactly; the spec below is
   only a sketch.
 - *Until then:* run the same flow in chat: list the controls as a short numbered menu with defaults, take changes as replies, and
-  `import_file` (*when available*; else describe how to drop the file) the result.
+  `import_asset` (*when available*; else describe how to drop the file) the result.
 
 ## Design the panel (keep it small)
 1. **Pick 3-7 controls**: the parameters people actually change. Everything else gets a sensible default and stays hidden.
@@ -36,7 +36,7 @@ Sketch (for orientation; the real schema comes from the app when panels ship):
 
 ## Run it
 - On each change: render a FAST preview (1 direction, small), patch the preview. On the primary button: the full render, then
-  `import_file` the result + its spec (so it can be regenerated), placed in the scene; one action-log line.
+  `import_asset` the result + its spec (so it can be regenerated), placed in the scene; one action-log line.
 - Validate inputs on your side too; never run a free-form command typed into a panel field.
 
 ## Pitfalls

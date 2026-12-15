@@ -59,8 +59,8 @@ uvx mcp-for-blender@2.4.1 install-addon --addons-dir "<Blender user folder>/5.2/
 **Undo:** press **Disconnect**; `blender_mode.py headless`; `claude mcp remove blender -s local` in `~/blender-specialist/`;
 disable or remove the add-on in Blender's preferences.
 
-## For a first team session: headless
-Recommended, also on a machine with a strong GPU: the person is talking to the voice assistant and
+## For a team demo: headless
+Recommended for the first team session, also on a machine with a strong GPU: the person is talking to the voice assistant and
 looking at the scene, not at Blender, so live mode adds an open socket and buys nothing. Offer live only when they ask to watch
 or to edit by hand.
 
@@ -95,7 +95,7 @@ bpy.ops.export_scene.gltf(filepath=job + "/crystal.glb", export_format="GLB", us
 ```
 The headless scripts are not written for it: safe mode refuses imports such as `argparse`.
 
-Column C comes from secondary sources and was not checked against blender.org.
+Column C comes from search results (blender.org refused automated reading).
 
 Sources: <https://github.com/ahujasid/mcp-for-blender>, <https://pypi.org/project/mcp-for-blender/2.4.1/>,
 <https://www.blender.org/lab/mcp-server/>, <https://www.sentinelone.com/vulnerability-database/cve-2026-10688/>

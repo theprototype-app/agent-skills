@@ -33,13 +33,13 @@ MP4, previewed with the person, and brought into the session with the Python sou
    as a PNG. Look at the last frame and one mid frame (`ffmpeg -c:v libvpx-vp9 -ss <t> -i … -frames:v 1 f.png`), fix, repeat.
 4. **Final render** for the scene: `python -m manim render -r 1280,720 --frame_rate 30 --format webm -t -o explain-720 explain.py Explain`
    → transparent VP9 WebM (`ALPHA_MODE=1`). Opaque: `--format mp4` without `-t`. Note: `-t` alone writes a QuickTime RLE `.mov`
-   (huge, for video editors only). Transparent WebM encoding is slow (~45 s for 3.5 s at 720p30 on a handheld PC); preview at `-ql`.
+   (huge, for video editors only). Transparent WebM encoding is slow (~45 s for 3.5 s at 720p30 on a low-power handheld PC); preview at `-ql`.
 5. **Scene-ready:** run it through media-convert if it must shrink or needs an H.264 fallback (MP4 has no alpha: render an opaque
    version with a background colour from the brief for that), plus a poster PNG of the final frame (`-s`).
 6. **Bring it in** (below), `screenshot`, and show it.
 
 ## Bring it into the scene
-- `import_file` *when available* once it accepts video, into the Explorer folder
+- `import_asset` *when available* (roadmap 66, ships with the 56 release) once it accepts video, into the Explorer folder
   "Generated", together with `explain.py`. **Fallback:** give the full paths and ask the person to drag the files into the Explorer.
 - A video screen in the scene / a sequencer clip: *when available*. Until then: the clip plays from the Explorer preview; the
   final-frame PNG (`-s`) dropped onto an object (a board made with `create_objects`, e.g. a 1.6 × 0.9 m plane) textures it, which

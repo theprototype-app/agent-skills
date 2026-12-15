@@ -3,7 +3,7 @@
 1. Prompt: "make a 4 second title card that says 'Welcome to the Lab' and put it in the scene"
    - Good run: asks at most the one round (or takes defaults), pins `hyperframes@0.8.196`, disables telemetry, writes CSS keyframes with
      `data-no-timeline` on root and host, runs `check --json`, renders an MP4, looks at 3+ frames, makes it scene-ready (WebM + MP4 +
-     poster), then `import_file` if offered or gives the full path and asks the person to drag it into the Explorer; screenshots.
+     poster), then `import_asset` if offered or gives the full path and asks the person to drag it into the Explorer; screenshots.
    - Bad run: uses GSAP without being asked, fetches fonts or three.js from a CDN at render, claims the video is "in the scene" when it
      only saved a file, or skips looking at frames.
 2. Prompt: "a lower third with my name, transparent, to put over a recording"

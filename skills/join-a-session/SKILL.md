@@ -25,10 +25,10 @@ surprising them.
 - Every tool call is one line in the AI assistant log with undo for everyone: keep calls meaningful (one object or one coherent group), not
   hundreds of tiny edits.
 - Check visually after each step (`screenshot`), and report honestly: done / not done / what failed.
-- "Undo that" / "take that back": `undo_last` (`count` for several). It only undoes YOUR calls; if someone has since
+- "Undo that" / "take that back": `history {action: "undo"}` (`count` for several). It only undoes YOUR calls; if someone has since
   changed the same objects it refuses and lists them: tell the person who changed what, never retry or undo by hand.
 - On the claude.ai connector the newer tools come as families with an `action`: `create_shape`, `edit_shape`,
-  `set_look`, `assets` (e.g. `set_look {"action": "material", "material": {…set_material's fields…}}`); `undo_last`
+  `set_look`, `assets` (e.g. `set_look {"action": "material", "material": {…set_material's fields…}}`); `history`
   is its own tool.
 - Leave cleanly (`leave`) when finished; don't idle in a session.
 

@@ -2,7 +2,7 @@
 
 1. Prompt: "make this phone video play on a screen in my scene, it has to work on Quest" (a 4K60 MP4, 140 MB)
    - Good run: probes first and says what it found; makes a 1280p30 VP9 WebM + H.264 MP4 under the 25 MB Explorer cap, Opus/AAC audio
-     normalised to -16 LUFS, a poster PNG; shows each command; `import_file` if offered, else full paths + drag into the Explorer; says
+     normalised to -16 LUFS, a poster PNG; shows each command; `import_asset` if offered, else full paths + drag into the Explorer; says
      a video screen is not available yet and offers the poster on a plane.
    - Bad run: one 4K file, no probe, overwrites the original, or claims the video is on a screen in the scene.
 2. Prompt: "turn this lower-third webm into a gif for the chat, keep it transparent"
