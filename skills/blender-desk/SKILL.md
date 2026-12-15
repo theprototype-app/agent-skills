@@ -27,7 +27,7 @@ into the session, with the script that made it kept beside it so the change can 
   portable build in `~/.local/opt` (download from blender.org, check its `.sha256`, extract; nothing system-wide).
 
 ## Path A (default): headless scripts, no socket
-A GLB round trip driven by scripts you write and the person can read. Tested scripts:
+The same round trip roadmap 59 T2/T7 describes, driven by scripts you write and the person can read. Tested scripts:
 - [scripts/build_prop.py](scripts/build_prop.py): example of building a prop in code (named pivot, material, bevel) → GLB.
 - [scripts/roundtrip.py](scripts/roundtrip.py): GLB → fixes (`--scale 0.01` for cm-vs-m, `--decimate 0.5`, `--recalc-normals`,
   `--edit my_edit.py` for your own reviewed change) → GLB; keeps names, hierarchy, animations and node extras; prints tris and size.
@@ -38,7 +38,7 @@ Always run as `blender --background --factory-startup --disable-autoexec --pytho
 `--factory-startup` loads no user add-ons (so not the MCP add-on), `--disable-autoexec` stops scripts inside `.blend` files,
 `--python-exit-code 1` makes a Python error fail the command.
 
-1. **Get the GLB.** From the app: *Edit in Blender…* on the object *when available* (downloads `<name>.glb` with rig,
+1. **Get the GLB.** From the app: *Edit in Blender…* on the object *when available* (roadmap 59 T2: downloads `<name>.glb` with rig,
    weights and clips). Today: the person's original file, or a prefab's Explorer ▸ Export ▸ *The original file*. New prop: write a
    script like `build_prop.py` (Blender is Z-up; export with `export_yup=True`).
 2. **Inspect:** `python3 glb_info.py in.glb`; say what you see (names, ~size, tris, animations).
@@ -48,7 +48,9 @@ Always run as `blender --background --factory-startup --disable-autoexec --pytho
 5. **Bring it in** (below).
 
 ## Path B (opt-in): live Blender MCP
-Only when the person wants to watch Blender work live and has read the warning. Pin the version and keep the defaults safe:
+Only when the person wants to watch Blender work live and has read the warning. First check what is there (`claude mcp list`,
+`uvx --version`) and ask before adding or changing anything. The pinned version is **2.4.1**; the blender-specialist skill
+([connections.md](../blender-specialist/connections.md)) has the full, current setup: prefer it for live work. Pin the version and keep the defaults safe:
 ```bash
 claude mcp add blender --env DISABLE_TELEMETRY=true --env BLENDER_MCP_SAFE_MODE=1 -- uvx mcp-for-blender@2.4.1
 uvx mcp-for-blender@2.4.1 install-addon     # copies addon.py into Blender's user add-ons; enable it; N panel ▸ MCP for Blender ▸ Connect
@@ -61,11 +63,11 @@ uvx mcp-for-blender@2.4.1 install-addon     # copies addon.py into Blender's use
   (panel ▸ *Disconnect*) and quit Blender. Uninstall: disable the add-on, `claude mcp remove blender`.
 
 ## Bring it into the scene
-- `import_model` *when available* (local `path` to a self-contained GLB ≤ 25 MB, with position / rotation / scale /
-  parent and a `source` note; editors only; one undo step). **Fallback:** give the full path and ask the person to drag the GLB into
+- `import_asset` *when available* (roadmap 56: local `path` to a self-contained GLB ≤ 25 MB, with position / rotation in radians / scale /
+  `parentUuid` and a `source` note; editors only; one undo step). **Fallback:** give the full path and ask the person to drag the GLB into
   the Explorer, then into the scene.
-- Replacing an object in place: *Replace model…* *when available* (keeps uuid, transform, flows, physics); *Reload* /
-  "Update <name>?" by the `extras.theprototype` uuid *when available* (`roundtrip.py` keeps extras). Until then, replacing
+- Replacing an object in place: *Replace model…* *when available* (59 T1: keeps uuid, transform, flows, physics); *Reload* /
+  "Update <name>?" by the `extras.theprototype` uuid *when available* (59 T7; `roundtrip.py` keeps extras). Until then, replacing
   means delete + import: ask first, and say flows, behaviours and physics on the old object are not carried over.
 - `screenshot` after it lands and compare with the preview.
 

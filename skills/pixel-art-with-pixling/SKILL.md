@@ -16,10 +16,10 @@ description: Renders deterministic pixel art (sprites, sprite sheets, 8-directio
 1. From the brief: size (16/32/48/64), style, palette, directions (1/4/8), animations (idle, walk…), anchor.
 2. Write the spec; render a FAST preview first (1 direction, idle) and show it.
 3. Iterate on palette / proportions with the person; then render the full sheet (8 directions × clips can take a minute; say so).
-4. Import: `import_file` the PNG sheet + the spec JSON (`<name>.png` + `<name>.pixling.json`) into the Explorer folder "Generated", and place
-   it (pixel-art filtering on) — *when available* (file import). Until then, tell the person where the files are and
+4. Import: `import_asset` the PNG sheet + the spec JSON (`<name>.png` + `<name>.pixling.json`) into the Explorer folder "Generated", and place
+   it (pixel-art filtering on) — *when available* (66-import, ships with the 56 release). Until then, tell the person where the files are and
    to drop them into the Explorer.
-5. *When available* (2D mode): make it a 2D sprite with a flipbook per clip.
+5. *When available* (roadmap 64 2D mode): make it a 2D sprite with a flipbook per clip.
 
 ## Pitfalls
 - Same spec = same bytes: keep the spec with the sheet; change the spec, not the PNG.

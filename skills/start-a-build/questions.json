@@ -74,7 +74,7 @@
         { "id": "art", "q": "Art style?", "options": ["Pixel art", "Flat vector", "Hand-drawn look"], "next": { "Pixel art": "pixel" } },
         { "id": "physics", "q": "Physics?", "options": ["Yes (jumping, falling)", "No (puzzle / board)"] }
       ],
-      "requires": "2D mode (when available); until then build it in 3D with an orthographic camera"
+      "requires": "roadmap 64 2D mode (when available); until then build it in 3D with an orthographic camera"
     },
     "pixel": {
       "questions": [

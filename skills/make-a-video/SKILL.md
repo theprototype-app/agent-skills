@@ -49,7 +49,7 @@ picks it ("Other" in the questions, or they ask). Tested patterns for each are i
 6. **Bring it in** (below), then `screenshot` the scene and show it.
 
 ## Bring it into the scene
-- `import_file` *when available* once it accepts video, into the Explorer folder
+- `import_asset` *when available* once it accepts video, into the Explorer folder
   "Generated". **Fallback:** say where the file is (full path) and ask the person to drag it into the Explorer.
 - A video screen in the scene / a clip on a sequencer track: *when available*. Until then the clip plays from the Explorer
   (double-click opens its preview), and its **poster PNG** dropped onto an object textures it (make a plane with `create_objects`
@@ -57,12 +57,12 @@ picks it ("Other" in the questions, or they ask). Tested patterns for each are i
 
 ## Recipe: scene frames as a layer
 Titles and lower thirds over footage of the scene itself. Full example in [recipes.md](recipes.md).
-1. Get frames of the scene: **Export video** *when available* (frame-exact MP4/WebM, PNG sequence with alpha).
+1. Get frames of the scene: **Export video** *when available* (frame-exact MP4/WebM, and a PNG sequence with alpha).
    **Today:** Tools ▸ Recording… in the app records the viewport to a WebM in the Explorer; the person downloads it to you.
 2. Normalise it (media-convert: constant 30 fps, keyframe every second, `-movflags +faststart`) into `assets/scene.mp4`.
 3. Add it as `<video id="scene" class="clip" src="assets/scene.mp4" muted playsinline data-start="0">` filling the frame
    (`object-fit: cover`, `z-index: 1`), overlays above it; `data-has-audio="true"` instead of `muted` to keep its sound.
-4. Render MP4, check, bring it back in as above. A PNG sequence with alpha (from Export video, when available) goes in the same way as an image sequence later.
+4. Render MP4, check, bring it back in as above. A PNG sequence with alpha from Export video goes in the same way as an image sequence later.
 
 ## Check your work
 - `check --json` clean; you looked at frames from the render, not only the source; duration and size match the plan

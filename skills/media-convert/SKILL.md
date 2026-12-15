@@ -44,14 +44,14 @@ tested with FFmpeg 7.1 on 2026-10-25.
 5. Check the outputs (below), then bring them in.
 
 ## Bring it into the scene
-- `import_file` *when available* once it accepts video and audio, into the Explorer folder
+- `import_asset` *when available* (roadmap 66, ships with the 56 release) once it accepts video and audio, into the Explorer folder
   "Generated". **Fallback:** list the output files with full paths and ask the person to drag them into the Explorer.
 - Audio: an Explorer audio item plugs in where sound is used (sound flow nodes; a module device such as a sampler pad takes a drop).
 - Video on a screen in the scene or on a sequencer track: *when available*. Until then it plays from the Explorer preview, and the
   poster PNG dropped onto an object textures it.
 
 ## Mastering the app's recordings
-Tools ▸ Recording… saves a WebM (variable frame rate, the viewport's size). *When available*, Export video gives
+Tools ▸ Recording… saves a WebM (variable frame rate, the viewport's size). *When available*, roadmap 65 Export video gives
 frame-exact MP4/WebM and PNG sequences with alpha. To share either: trim (`-ss A -to B` before `-i`), constant fps, H.264 CRF 18,
 fades in and out, loudness to -14 LUFS, faststart; plus a 9:16 crop for phones and a GIF/WebP loop for chats. Commands:
 [commands.md](commands.md) "Master a recording". Feeding a recording into HyperFrames (make-a-video): normalise it first.

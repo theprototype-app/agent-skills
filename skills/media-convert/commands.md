@@ -37,7 +37,7 @@ No audio track wanted: replace the audio options with `-an`.
 # -c:v libvpx-vp9 BEFORE -i: FFmpeg's built-in VP9 decoder ignores the alpha plane
 ffmpeg -c:v libvpx-vp9 -i overlay.webm -vf "scale=1280:-2:flags=lanczos,fps=30" -c:v libvpx-vp9 -pix_fmt yuva420p -crf 30 -b:v 0 \
   -row-mt 1 -auto-alt-ref 0 -an overlay-1280.webm
-# from a PNG sequence with alpha (e.g. from the app's video export, when available)
+# from a PNG sequence with alpha (e.g. roadmap 65 export, when available)
 ffmpeg -framerate 30 -i frames/%05d.png -c:v libvpx-vp9 -pix_fmt yuva420p -crf 30 -b:v 0 -row-mt 1 -auto-alt-ref 0 overlay.webm
 # ProRes 4444 for a video editor
 ffmpeg -c:v libvpx-vp9 -i overlay.webm -c:v prores_ks -profile:v 4444 -pix_fmt yuva444p10le -an overlay.mov
