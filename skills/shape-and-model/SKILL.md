@@ -1,6 +1,6 @@
 ---
 name: shape-and-model
-description: Shapes and models objects in a theprototype.app session with the geometry tools (set_geometry, create_lathe, create_tube, extrude_shape, edit_mesh, create_mesh). Use when asked to resize or reshape an object, turn a box into a cylinder, make a vase, bowl, column, rail, pipe, cable, sign, letter or floor plan, or extrude, inset, bevel or subdivide part of a mesh.
+description: Shapes and models objects in a theprototype.app session with the geometry tools (set_geometry, create_lathe, create_tube, extrude_shape, edit_mesh, create_mesh). Use when asked to resize or reshape an object, turn a box into a cylinder, make a vase, bowl, column, rail, pipe, cable, sign, letter or floor plan, build a parametric part from a recipe (a mug, a bolt, a bracket with holes), or extrude, inset, bevel or subdivide part of a mesh.
 ---
 
 # Shape and model
@@ -21,6 +21,7 @@ one undo step per request.
 | something long along a path: rail, handrail, pipe, cable, tentacle | `create_tube` with a scene-space `path`, `radius` or `radii` |
 | something flat and cut out: sign, letter, logo, floor plan, gear | `extrude_shape` with an outline, `holes`, `depth`, `bevel` |
 | a change to part of a mesh: raise the top, inset a panel, bevel an edge | `edit_mesh` |
+| a solid part with exact sizes, holes, bevels or a shell: mug, bolt, bracket, frame, table leg | a `parametricpart` flow node with a recipe (Parametric modelling module, see below) |
 | a shape none of these make | `create_mesh` with vertices and faces |
 | a part that turns at a joint: a nodding head, a tilting lamp, a door on its hinge | `set_pivot` (`at` the joint), then rotate it |
 | several parts that swing together about one point | `set_pivot` with `group: true` (`objects`, `at`), then rotate the returned `groupUuid` |
@@ -34,6 +35,29 @@ one undo step per request.
    ONE call. A step without its own `select` carries on with the previous step's selection (after an inset, the
    inner face), so `extrude → inset → extrude` makes a stepped top.
 6. Later changes to a lathe, tube or extrusion go through `set_geometry` on the same uuid.
+
+## Parametric parts (Parametric modelling module)
+A `parametricpart` flow node builds a REAL object from a recipe and rebuilds it in place when the recipe
+changes (same uuid and transform). `what_can_you_do {recipe: "parametric-part"}` has the worked calls.
+- Make: `create_flow_nodes {graph: "scene", text: 'm = parametricpart {name: "Mug", recipe: "…"}'}`. It is placed
+  once, bottom on the floor at `data.at` (default 0 0 0); `data.part` is its uuid; move it like any object.
+- Recipes are Y-up. A shape, centred: `box w h d`, `sphere r`, `cyl r h [segments] [x|y|z]`, `cone r1 r2 h`,
+  `torus R r` (flat), `pipe r-out r-in h`; any shape takes `at x y z` and `rot x y z` (degrees), also inside a
+  boolean. Steps after `|`: `bevel w [segments]`, `shell t`, `inset w`, `cut|union|intersect <shape>`, `move`,
+  `rotate`, `scale`, `mirror x|y|z`, `array n dx dy dz`, `subsurf n [crease]`, `unwrap`, `decimate keep`.
+  Code with `( )` is raw Sculta script, which is Z-up.
+- Change: `update_flow_nodes` with `data: {recipe}`. `data: {convert: true}` makes a normal editable mesh (the
+  recipe is kept), `data: {restore: true}` rebuilds it. Exports (STEP, 3MF, STL) are the person's Inspector buttons.
+- Check: `data.status` = triangles, `closed` or `NOT closed`, flat faces, size and world bounds. No screenshot needed
+  for size or position. A bevel after a boolean can leave flat faces: bevel the shape before the `union`.
+
+| template | recipe |
+|---|---|
+| mug | `cyl 0.4 0.9 48 \| union torus 0.22 0.05 rot 90 0 0 at 0.45 0 0 \| cut cyl 0.35 0.9 48 at 0 0.08 0` |
+| bolt | `cyl 0.18 0.12 6 \| bevel 0.01 \| move 0 0.56 0 \| union cyl 0.08 1 24` |
+| pipe | `pipe 0.3 0.25 2 \| rotate 0 0 90` |
+| frame | `box 1 1.4 0.06 \| cut box 0.8 1.2 0.2 \| bevel 0.01 2` |
+| table leg | `cone 0.05 0.035 0.72 24 \| union box 0.14 0.06 0.14 at 0 0.33 0` |
 
 ## Check your work
 - `screenshot` with `focus` on the object; compare its size with what is around it.
