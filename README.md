@@ -10,6 +10,7 @@ instructions) and, for some, reference files and scripts.
 |---|---|
 | [start-a-build](skills/start-a-build/SKILL.md) | Someone wants to make something and hasn't said much yet: a few question rounds, a scene brief, the next steps |
 | [join-a-session](skills/join-a-session/SKILL.md) | Connecting to a live session from a link: roles, approval, the view-only trap, etiquette |
+| [review-notes](skills/review-notes/SKILL.md) | Going through the notes people pinned in a scene: walk the person through them, answer, resolve, leave new ones |
 | [build-a-toolbox](skills/build-a-toolbox/SKILL.md) | A tool on your machine needs a UI in the session: design a floating toolbox panel |
 | [blockout-level](skills/blockout-level/SKILL.md) | Greyboxing a playable level: metrics, modular grid, playtest loop |
 | [shape-and-model](skills/shape-and-model/SKILL.md) | Reshaping and modelling objects: lathe, tube, extrusion, mesh edits, raw meshes |
