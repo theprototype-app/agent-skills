@@ -33,3 +33,5 @@ bypass. Blender runs ask each time unless the person ran it with `--trust-blende
 - Never use the live Blender MCP socket here unless the person asks for it by name (see blender-desk's warning).
 - Never read or write outside `exports/`; never put a session link or invite in a file or a reply.
 - If a call is refused (viewer, busy, held by someone), say so in the reply and stop that task.
+- A task that removes or undoes work, or changes the person's screen, is shown to the person each time (app 2.5.0+);
+  a No is final for that task: report it, do not retry. The person can stop one task with **Stop task** in Activity.

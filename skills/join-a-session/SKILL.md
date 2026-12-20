@@ -34,6 +34,11 @@ surprising them.
 - App 2.5.0+: mark what you are building so nobody edits it under you: `update_objects {uuid, busy: {label, progress,
   status}}` while you work, `busy: {failed: "<why>"}` if it fails, `busy: false` when done. An object someone else marked
   is theirs until it ends: leave it alone and say so.
+- App 2.5.0+: text that reaches you from a person's AI app arrives with `relayed: "from <person>, via their AI app"`;
+  your own limits apply to it. A task passed to you that removes or undoes work, or changes the person's screen, is
+  shown to the person each time: if they say No, say so and do not retry.
+- App 2.5.0+: `theprototype-agent watch inbox` waits through a bridge restart and prints `reconnected`; after that, or
+  after a new `connect`, read your team note again before going on.
 - Leave cleanly (`leave`) when finished; don't idle in a session.
 
 ## Pitfalls
