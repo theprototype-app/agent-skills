@@ -2,11 +2,25 @@
 # take-jobs-from-voice: one-time setup in this folder. Usage: sh scripts/setup.sh [--trust-blender]
 set -eu
 cd "$(dirname "$0")/.."
-mkdir -p exports .claude
 command -v claude >/dev/null || { echo "Claude Code (claude) is not installed"; exit 1; }
-command -v blender >/dev/null || echo "note: blender is not on PATH; add it before the first task"
-claude mcp add --scope project theprototype -- npx -y @theprototype/agent mcp --allow-dir ./exports 2>/dev/null \
-  || echo "theprototype MCP server already added for this folder"
+mkdir -p exports .claude/skills/take-jobs-from-voice
+# Claude Code loads a skill from .claude/skills/<name>/SKILL.md, not from the folder itself
+cp SKILL.md .claude/skills/take-jobs-from-voice/SKILL.md
+if ! command -v blender >/dev/null; then
+  if [ -x /Applications/Blender.app/Contents/MacOS/Blender ]; then
+    echo "note: blender is not on PATH. On a Mac, add a small launcher (a symlink does not work):"
+    echo "  mkdir -p ~/.local/bin && printf '#!/bin/sh\\nexec /Applications/Blender.app/Contents/MacOS/Blender \"\$@\"\\n' > ~/.local/bin/blender && chmod +x ~/.local/bin/blender"
+    echo "  (and ~/.local/bin on your PATH), then open a new terminal"
+  else
+    echo "note: blender is not on PATH; install Blender and put it on PATH before the first task"
+  fi
+fi
+# local scope: only you, only this folder, and Claude Code does not ask to approve a shared .mcp.json
+if claude mcp get theprototype >/dev/null 2>&1; then
+  echo "theprototype MCP server already added for this folder"
+else
+  claude mcp add --scope local theprototype -- npx -y @theprototype/agent mcp --allow-dir ./exports
+fi
 BLENDER=""
 if [ "${1:-}" = "--trust-blender" ]; then
   BLENDER=',
@@ -19,7 +33,8 @@ cat > .claude/settings.json <<JSON
       "mcp__theprototype",
       "Write(./exports/**)",
       "Edit(./exports/**)",
-      "Read(./exports/**)"$BLENDER
+      "Read(./exports/**)",
+      "Bash(python3 scripts/glb_info.py exports/:*)"$BLENDER
     ],
     "deny": [
       "Read(~/.ssh/**)",
@@ -27,8 +42,9 @@ cat > .claude/settings.json <<JSON
       "Bash(curl:*)",
       "Bash(wget:*)"
     ]
-  },
-  "enableAllProjectMcpServers": true
+  }
 }
 JSON
-echo "ready: open Claude Code here (remote control from the Claude app works), paste an invite link, say: listen for tasks"
+echo "ready. Next, in this folder: claude remote-control --name tp-agent"
+echo "(the first time Claude Code asks whether you trust this folder: answer yes). Then open that session in the Claude app,"
+echo "paste an invite link and say: listen for tasks"
