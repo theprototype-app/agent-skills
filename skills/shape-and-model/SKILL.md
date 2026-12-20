@@ -55,6 +55,9 @@ rebuilds it in place (same uuid and transform). `what_can_you_do {recipe: "param
   centre, `0.5` pulls them in (0.1 to 10); one undo step, parts someone holds stay put.
 - Check: the answer's `status` = triangles, `closed` or `NOT closed`, flat faces, size and world bounds. No screenshot needed
   for size or position. A bevel after a boolean can leave flat faces: bevel the shape before the `union`.
+- Mesh booleans on scene objects (`edit_shape {action: "boolean"}`, app 2.5.0+) cut in the background. The first one may
+  ask the person to load the official Mesh booleans module (closed results); the answer says which engine cut. If they
+  say No, the built-in boolean still works: do not ask again in the same task.
 
 | template | recipe |
 |---|---|

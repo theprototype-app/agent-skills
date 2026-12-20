@@ -26,6 +26,7 @@ to the rest of the session.
 | a mood for the whole scene | `set_post` (asks the host) |
 | a texture no library or CC0 set has: wood-ish noise, a checker, stripes, a sign, a label | `add_image` `canvas` → its `hash` into `maps` |
 | an image you made or have locally | `add_image` `data` (base64) → its `hash` |
+| worn edges, rust, dirt in corners, snow or dust on top (app 2.5.0+) | `paint_by_rule` (connector: `set_look {action: "paint"}`): `rule` edges / cavity / top, `color` (or `channel` + `value`), `width` m, `opacity`; a shared material answers `shared` |
 
 ## Steps
 1. Batch: all the objects that share a look go in ONE `set_material` call, so it is one undo step.

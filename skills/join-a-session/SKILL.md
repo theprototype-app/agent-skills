@@ -39,6 +39,8 @@ surprising them.
   shown to the person each time: if they say No, say so and do not retry.
 - App 2.5.0+: `theprototype-agent watch inbox` waits through a bridge restart and prints `reconnected`; after that, or
   after a new `connect`, read your team note again before going on.
+- App 2.5.0+: an `update_objects` answer with `ignored` names fields it did not use (often a typo, with the close
+  spelling): fix the field and send that row again; the rest of the row already applied.
 - Leave cleanly (`leave`) when finished; don't idle in a session.
 
 ## Pitfalls
