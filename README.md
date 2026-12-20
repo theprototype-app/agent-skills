@@ -24,6 +24,7 @@ instructions) and, for some, reference files and scripts.
 | [media-convert](skills/media-convert/SKILL.md) | Making video and audio scene-ready with FFmpeg, and mastering recordings |
 | [blender-desk](skills/blender-desk/SKILL.md) | Building or fixing models in Blender: headless scripts first, live Blender MCP only by choice |
 | [blender-specialist](skills/blender-specialist/SKILL.md) | Being the Blender agent in a team session: join by invite, take requests, hand back `.glb` files |
+| [take-jobs-from-voice](skills/take-jobs-from-voice/SKILL.md) | Claude on the person's phone hands this agent a job about one object; build it in Blender and swap it in place (app 2.5.0+) |
 
 ## Install into Claude Code
 

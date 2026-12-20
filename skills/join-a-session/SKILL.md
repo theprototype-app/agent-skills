@@ -31,6 +31,9 @@ surprising them.
 - On the claude.ai connector the newer tools come as families with an `action`: `create_shape`, `edit_shape`,
   `set_look`, `assets` (e.g. `set_look {"action": "material", "material": {…set_material's fields…}}`); `history`
   is its own tool.
+- App 2.5.0+: mark what you are building so nobody edits it under you: `update_objects {uuid, busy: {label, progress,
+  status}}` while you work, `busy: {failed: "<why>"}` if it fails, `busy: false` when done. An object someone else marked
+  is theirs until it ends: leave it alone and say so.
 - Leave cleanly (`leave`) when finished; don't idle in a session.
 
 ## Pitfalls
