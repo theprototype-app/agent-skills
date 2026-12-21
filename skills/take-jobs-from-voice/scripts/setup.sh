@@ -23,6 +23,8 @@ else
 fi
 BLENDER=""
 if [ "${1:-}" = "--trust-blender" ]; then
+  echo "warning: --trust-blender removes the only check before a Blender script runs: any script in exports/ then runs"
+  echo "without asking you. Use it only if you read what the agent builds, or on a machine with nothing private on it."
   BLENDER=',
       "Bash(blender --background --factory-startup --python-exit-code 1 --python exports/:*)"'
 fi
