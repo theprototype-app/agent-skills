@@ -25,6 +25,10 @@ seeing each one on their own screen as you talk about it.
    closes the card it opened.
 5. One camera move every 2 seconds at most (1 s in Tour pace): one note per call, never a burst.
 
+Pointing at a control on the person's panels (app 2.5.0+): `show {action: "guide_marks"}` with kind `path` draws a
+hand-drawn line (`points`, `head`, `text`) that underlines or circles it and follows it; it is never drawn over a
+permission or trust control.
+
 ## Answer, resolve, reopen
 - Answer: `update_objects {updates: [{uuid: "note:<id>", reply: "…"}]}`. Your reply is signed "Claude for <the person>".
 - Resolve or reopen: the same row with `resolved: true` or `resolved: false`. A reply and `resolved: true` in one row reads

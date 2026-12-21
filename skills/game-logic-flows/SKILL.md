@@ -9,7 +9,7 @@ description: Adds gameplay to a theprototype.app scene with node graphs (flows) 
 
 ## Steps
 1. Say the rule in one sentence: "when the player touches a star, add 1 to score and hide the star".
-2. Look for an existing preset / behaviour first (behaviours, game templates); prefer configuring one over building from scratch.
+2. Look for an existing preset / behaviour first (behaviours, game templates, community kits: [use-community-kits](../use-community-kits/SKILL.md)); prefer configuring one over building from scratch.
 3. Build the smallest graph that does the rule: event → condition → action. Name nodes and variables by meaning.
 4. Multiplayer: decide who owns the state (host vs each player); use the app's synced variables, not per-client hacks.
 5. Test after EACH rule: `validate_scene` (wiring mistakes), then `playtest` the player's steps (it returns the events that fired), `inspect_runtime {node}` for one that did not fire. Recipes for the common rules: [game-recipes](../game-recipes/SKILL.md).

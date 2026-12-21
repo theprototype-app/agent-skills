@@ -71,6 +71,13 @@ same for every player (shared clock + replicated pulses), so nobody has to press
 - **Check:** `validate_scene`; `playtest` a click on the door / lamp / button and see the node in `fired`;
   `inspect_runtime {node}` on a tween or swing shows where it is. Then ask the person to look (and to sit, for the sofa).
 
+## Recipe: a character waves (app 2.5.0+)
+`animate_parts {action: "motion", object, clip: "Wave", keys: [{t: 0, joints: {rightUpperArm: "up out"}},
+{t: 0.3, joints: {rightLowerArm: [0, 0, 30]}}, {t: 0.6, joints: {rightLowerArm: [0, 0, -30]}}]}`: joint words as in a
+pose, `ease` smooth by default (linear, ease-in, ease-out, stepped), at most 40 keys and 20 s. A second call on the same
+clip changes only the keys at the times it names; `reset: true` starts again. Wire **On Play start -> Play Animation**
+if it should play in a game.
+
 ## Check your work
 - `validate_scene` → `ok: true`, or only warnings you can explain.
 - `playtest` → the events you expect in `fired`, the HUD values right, `errors` empty.
