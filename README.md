@@ -60,7 +60,8 @@ or uses `window.tpAgent` in a page.
 
 Some skills run tools on your machine (Node, Python, FFmpeg, Blender) and tell the agent how to install them in a scratch folder,
 a virtual environment or `~/.local`. Read a skill before you install it, and keep your agent's permission prompts on. The live
-Blender MCP path runs code in your Blender; read the warning in [blender-desk](skills/blender-desk/SKILL.md) first. Version numbers
+Blender MCP path runs code in your Blender; read the warning in [blender-desk](skills/blender-desk/SKILL.md) first. rust-blender-mcp
+is a second, optional server there: pinned, script execution off, installed by you. Version numbers
 in the skills are the ones they were tested with.
 
 Items marked *when available* may not be in your version of the app: the skill checks for the tool first and says what to do instead.

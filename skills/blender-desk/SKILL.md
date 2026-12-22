@@ -62,6 +62,15 @@ uvx mcp-for-blender@2.4.1 install-addon     # copies addon.py into Blender's use
 - Export the result as GLB with the same settings as Path A (or save it and run `roundtrip.py` headless), then stop the server
   (panel ▸ *Disconnect*) and quit Blender. Uninstall: disable the add-on, `claude mcp remove blender`.
 
+## Path C (opt-in): rust-blender-mcp
+A second live server with typed tools (modelling, materials, UVs, baking, export). Only when the person asks for it. Pinned
+at **0.6.0**, run with **`--exec off`**, installed by the person; the limits and steps are in
+[connections.md](../blender-specialist/connections.md#another-live-option-rust-blender-mcp-060-a-separate-project). Its
+security review here is not finished, so Path A stays the default and nothing is installed for the person.
+Round trip: the `file` tool with `action: "import"`, the typed tools, then `action: "export"` to a `.glb`. A new file holds
+Blender's default cube, camera and light: remove them first, or they end up in the GLB. Then check it and bring it in as below
+(`import_asset` with replace).
+
 ## Bring it into the scene
 - `import_asset` *when available* (roadmap 56: local `path` to a self-contained GLB ≤ 25 MB, with position / rotation in radians / scale /
   `parentUuid` and a `source` note; editors only; one undo step). **Fallback:** give the full path and ask the person to drag the GLB into
