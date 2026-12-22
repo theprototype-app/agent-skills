@@ -60,6 +60,13 @@ same for every player (shared clock + replicated pulses), so nobody has to press
   makes them shy. Copies with `seed: 0` never move in step.
 - **A flag in the wind / plants:** `windsway` — flag: `mode: "flag", anchor: "left"`; plant: `mode: "plant",
   anchor: "bottom", strength: 0.2`. It adds to Body Wave / Jiggle on the same object.
+- **Real cloth (app 2.7+; on an older app use `windsway`):** `create_objects` with primitive `"Flag"` or `"Curtain"`, then
+  `update_objects` `cloth.*`: `fabric` (silk, cotton, canvas, leather, rubber) first, then `pin` (which edge holds it;
+  `"none"` falls and lies on what is under it), `gather` for a curtain's folds, `to` + `bone` for a cape. Any plain
+  Plane becomes cloth the same way. It moves in the scene's wind: no wind, no waving. It pushes nothing.
+- **Ropes and chains (app 2.7+):** `create_objects` `"Rope"` or `"Chain"`, then `rope.start` / `rope.end` = the uuids it is
+  tied to, `rope.length` a little longer than the gap so it sags. `rope.load: true` makes it carry weight, only while
+  the simulation runs. Many cables: `rope.still: true` costs nothing. Winch: a tween into `ropelength` on the rope.
 - **Water that flows:** the Water material preset (`set_material`) + `waterflow` (`speed`, `direction`).
 - **A sit-down sofa:** a flat, invisible box per cushion, each with `sitspot` (`facing` = the cushion's front). The
   person clicks it in Play (or with the VR trigger) to sit; a move key stands them up. You cannot sit for them.
