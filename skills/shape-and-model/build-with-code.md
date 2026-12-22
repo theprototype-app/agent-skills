@@ -9,7 +9,7 @@ Send a short JavaScript program; it runs shut off from the page and the network,
 1. **Silhouette first.** Real sizes in metres, y up, standing on y = 0. Get outline and proportions right before any detail.
 2. **Real parts.** Build what the maker built: rails, legs, panels, cushions. Give everything thickness and a small bevel (2 to 10 mm); overlap joints by a few millimetres. Nothing real is a sharp, perfectly straight box.
 3. **Small details.** Seams, piping, buttons, screws, gaps, feet. Slight variation with `rand`.
-4. **Surfaces.** Two to five materials, each with a texture that varies colour AND roughness; height gives the normal map.
+4. **Surfaces.** Two to five materials, each with a texture that varies colour AND roughness; height gives the normal map. Then finish: relief, a little wear, `shade()`.
 5. **Look and fix.** `screenshot {view: "focus", uuid, shading: "studio"}` (neutral light), also from the side, back and close up. Name what looks wrong, delete the object, run the edited program. Two or three rounds pay off.
 
 ## Helpers (o = options)
@@ -35,6 +35,13 @@ Finish each with `add(part, ...)`.
 - `texture(size, (u, v) => ({color, rough, metal, height, alpha}), {bump})`: `bump` = metres of relief. 512 is usual; each pixel runs your function (512 takes about 0.5 to 2 s, 1024 four times that, all inside the 30 s). `tileNoise(u, v, ...)` at the texture's own `u` and `v` is the fastest noise and has no seam
 - `textMask(text, {width, aspect, weight})` gives `(u, v) => 0..1` for lettering in a texture; `.uv("z")` fits one picture on a front face
 - u runs round a cylinder, tube or lathe, v along it: grain drawn along u needs `.uv("turn")` on a leg
+
+**Finishing** (worked out after the program, 20 s in all; `surfaces` in the answer says what was done, was too coarse or was left out)
+- `material({relief: {kind, scale, depth}, tile})`: fine structure in metres, with or without a texture. Kinds: `weave`, `grain`, `leather`, `stone`, `hammered`, `brushed`, `grit`. A `tile` of 0.3 to 1 keeps it sharp
+- `.wear({rule: "edges" | "cavity" | "contact", color, width, uneven, patch, angle, strength})`: worn rims, dirt in corners, grime where another part touches. `uneven` 0.5 to 0.8 looks used, 0 looks like an outline. On a material with a colour picture it tints the picture
+- `.drape({pins, weight, stiffness, thickness})` on a one-layer `grid` of about 30 x 30 with a `doubleSide` material: it settles as cloth on what was added BEFORE it and on y = 0. `pins`: `"none"`, `"corners"`, `"top"` (a curtain) or places. At most 8 cloths
+- `shade({reach, strength, ground})` once, anywhere: soft contact shading over the whole object
+- `.refine(metres)`: wear and shading are kept in the points, so split long edges first, to about the `width` or `reach`. It costs triangles: only on the parts that need it
 
 **Noise and numbers:** `noise(x, y, z)`, `fbm(x, y, z, octaves)`, `tileNoise(u, v, cells, octaves)` (repeats, for textures; fastest at the texture's own `u` and `v`), `cells(u, v, n)` gives `{d, edge, id}`, `mix(colourA, colourB, t)`, `random()`, `rand(a, b)`, `pick(list)`, `clamp`, `lerp`, `smoothstep`, `vec`, `log(...)`.
 
