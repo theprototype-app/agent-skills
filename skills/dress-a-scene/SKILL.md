@@ -1,6 +1,6 @@
 ---
 name: dress-a-scene
-description: Makes objects and scenes in a theprototype.app session look finished with the look tools (set_material, create_shader, set_post, uv_unwrap, set_uv). Use when asked for materials, textures, glass, metal, glow, a shader, a mood or film look, post effects, or when a texture smears or needs tiling.
+description: Makes objects and scenes in a theprototype.app session look finished with the look tools (set_material, create_shader, set_post, uv_unwrap, set_uv). Use when asked for materials, textures, glass, metal, glow, a shader, a mood or film look, several styles to switch between, morning / noon / night, post effects, or when a texture smears or needs tiling.
 ---
 
 # Dress a scene
@@ -40,6 +40,30 @@ to the rest of the session.
    Tell the person the host was asked, in plain words, then repeat the call with `confirmId` and `wait: 30`.
    If the answer is `denied`, stop and say so. Do not ask again with a smaller change.
 7. Look at the result with `screenshot` when the look is the point of the request.
+
+## One scene in several styles
+Example prompt: *"Show this village in three styles: sunny plaster, lantern night and painted. I want to switch between them."*
+
+1. Group what changes (`group_objects`). For each style: `set_sky`, `set_light`, one `set_material` per kind of part.
+2. Save both halves under the SAME name: `update_objects {updates: [{uuid: <group>, set: {"variants.save": "Sunlit"}}]}` keeps the
+   objects' look, `set_sky {saveLook: "Sunlit"}` keeps sky and light.
+3. Switch: `update_objects … set: {variants: "Sunlit"}` and `set_sky {preset: "Sunlit"}`. Switch back to the first one and look
+   before you say it works.
+
+## Morning, noon and night
+Example prompt: *"Show this place in the morning, at noon and at night, and keep all three so I can switch."*
+
+| | sky | sun | ambient |
+|---|---|---|---|
+| morning | `hdri {name: "clearsky", intensity: 0.3}` | `#ffb066`, 3.2, direction `[-1, -0.3, -0.25]` | 0.25 |
+| noon | `hdri {name: "clearsky", intensity: 0.5}` | white, 2.6, direction `[-0.15, -1, -0.2]` | 0.3 |
+| night | `preset: "night"` | moon `#9fb4ff`, 1.2, direction `[0.6, -0.7, -0.3]` | `#6f84c8`, 1.6 |
+
+- A sky image lights the scene too. At full intensity morning and noon look the same: turn it down so the sun makes the difference.
+- `preset: "night"` alone is almost black. Add the bluish ambient above, then a few warm lamps (a post, a glowing ball, a point light).
+- `shadowQuality: "far"` for long morning shadows over a large place.
+- `saveLook` after each. A look keeps the sky and the light, NOT lamps: they stay lit by day, so hide them or say so.
+- The sun's direction here is a look, not a real date and place. Do not call it a sunlight study.
 
 ## Mistakes to avoid
 - Images are re-encoded on the way in (only pixels survive) and capped at 16 MB / 4096 px; an https image must allow
