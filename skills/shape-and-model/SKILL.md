@@ -1,6 +1,6 @@
 ---
 name: shape-and-model
-description: Shapes and models objects in a theprototype.app session with the geometry tools (set_geometry, create_lathe, create_tube, extrude_shape, edit_mesh, create_mesh, create_part). Use when asked to resize or reshape an object, turn a box into a cylinder, make a vase, bowl, column, rail, pipe, cable, sign, letter or floor plan, build a parametric part from a recipe (a mug, a bolt, a bracket with holes), or extrude, inset, bevel or subdivide part of a mesh.
+description: Shapes and models objects in a theprototype.app session with the geometry tools (set_geometry, create_lathe, create_tube, extrude_shape, edit_mesh, create_mesh, create_part). Use when asked to resize or reshape an object, turn a box into a cylinder, make a vase, bowl, column, rail, pipe, cable, sign, letter or floor plan, build a detailed hero object, add wear, relief, soft shading or draped cloth, build a parametric part from a recipe (a mug, a bolt, a bracket with holes), or extrude, inset, bevel or subdivide part of a mesh.
 ---
 
 # Shape and model
@@ -12,6 +12,39 @@ one undo step per request.
 - `status`: you must be able to edit (a viewer is refused). On a host older than the geometry tools they are
   missing from the tool list: fall back to `create_objects` primitives and say so.
 - `list_scene` for real uuids and sizes (the geometry block shows a shape's params).
+
+## Two ways to build
+Both are first-class. Choose by the request, and mix them in one scene.
+
+| | simple | detailed |
+|---|---|---|
+| use it for | blockouts, quick edits, game pieces, many similar props, anything the person will keep reshaping | a hero object that is looked at up close: furniture, a machine, a plant, a character prop |
+| how | `create_objects` primitives and the shape tools in the next table | `build_with_code`: one short program makes the whole model |
+| asks the person | no | yes, before every run: say what the program builds |
+| after | every part stays editable by its own numbers | edit as a mesh, or run a changed program again |
+
+- "Make a table" in a blockout is five boxes. "Make a nice oak table" is the detailed way.
+- `build_with_code` missing from the tool list, or the person says No: build it the simple way and say so.
+
+**The loop for a detailed object**
+1. **Main shape.** Real sizes in metres. Get the outline and proportions right before any detail.
+2. **Parts.** What a maker would build: legs, rails, panels, cushions, each with thickness and a small bevel.
+3. **Small details.** Seams, screws, gaps, handles, feet, with slight variation.
+4. **Surfaces.** Two to five materials whose colour and roughness vary; then the finishing steps below.
+5. **Look and fix.** `screenshot` with `view: "focus"` and `shading: "studio"` from the front, the side, the back and
+   close up. Name what looks wrong, fix it, look again. Two or three rounds pay off.
+
+## Finishing steps for any mesh
+They work on objects that are already there, whichever way they were built.
+
+| for | call |
+|---|---|
+| soft dark contact where parts meet | `set_look {action: "mesh_bake", to: "vertices"}` on the whole model; a mesh with few triangles: unwrap it, then `mesh_bake` with `around: true` (a map) |
+| fine structure: cloth weave, wood grain, leather, hammered metal | `set_look {action: "relief", kind, scale}`, `scale` in metres |
+| worn edges, dirt in corners, grime where it touches something | `set_look {action: "paint", rule: "edges" \| "cavity" \| "contact"}` with `uneven: 0.6` so it does not look like an outline |
+| a blanket, tablecloth, towel or curtain with real folds | a flat mesh with 30 or more segments a side just above what it lies on, then `edit_shape {action: "drape"}`; `pins: "top"` hangs a curtain |
+
+Shade last: moving a part does not update baked shading, and a second `to: "vertices"` run darkens it again (undo first).
 
 ## Pick the tool
 | the person wants | tool |
