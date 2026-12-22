@@ -24,6 +24,7 @@ Both are first-class. Choose by the request, and mix them in one scene.
 | after | every part stays editable by its own numbers | edit as a mesh, or run a changed program again |
 
 - "Make a table" in a blockout is five boxes. "Make a nice oak table" is the detailed way.
+- Before the first program read [build-with-code.md](build-with-code.md): every helper, the limits and an example.
 - `build_with_code` missing from the tool list, or the person says No: build it the simple way and say so.
 
 **The loop for a detailed object**
