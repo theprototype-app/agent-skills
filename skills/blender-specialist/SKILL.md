@@ -14,6 +14,8 @@ screenshot and reported to whoever asked, without this session ever getting more
 - **blender-mcp live**: the person's open Blender through the MCP for Blender add-on, so they can watch and edit. The add-on's
   socket has no authentication and runs the Python it is sent, and other people's messages steer this session.
 
+Another server, rust-blender-mcp, is described in the same file; this gateway does not drive it.
+
 Why headless is the default, and the install and undo steps for live: [connections.md](connections.md).
 A Blender tool in your tool list is not permission: in headless mode call none of them (`mcp__blender__*` or similar).
 

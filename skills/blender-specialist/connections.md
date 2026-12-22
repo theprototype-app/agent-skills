@@ -95,7 +95,52 @@ bpy.ops.export_scene.gltf(filepath=job + "/crystal.glb", export_format="GLB", us
 ```
 The headless scripts are not written for it: safe mode refuses imports such as `argparse`.
 
-Column C comes from search results (blender.org refused automated reading).
+Column C comes from search results (blender.org refused automated reading; tried again on 2026-12-22, same refusal). Read
+the official page yourself before relying on that column.
+
+## Another live option: rust-blender-mcp 0.6.0 (a separate project)
+<https://github.com/EL4CTEO/rust-blender-mcp> (Apache-2.0, first public 2026-12-03), pinned at tag `v0.6.0` (commit
+`5eea211`). It is an option the person may choose, not a recommendation over column B: it is weeks old, has had little outside
+review, and its script switch is not enforced inside Blender (below). `blender_mode.py` does not detect or manage it, so the
+specialist's gateway does not use it.
+
+**What was checked (2026-12-22):** the source at that commit, for network, processes, file access, the socket and token, the
+script switch and updates; plus a trial on Linux with Blender 5.2.6, a separate profile and no network. Not checked: every line
+of the modelling and render code, the libraries it depends on, and whether the release files match the source.
+- With `--exec off` the server refused a script. A GLB export, import and export round trip worked with the typed tools.
+- No telemetry and no self-update found. A new version arrives only when the person installs one.
+- Network: the `assets` tool contacts Poly Haven, Sketchfab or Poly Pizza when it is called (Sketchfab downloads and Poly Pizza
+  need the person's own key, saved in a file only their user can read). If the bridge library is not beside the server, it is
+  fetched from the GitHub release only when its SHA-256 matches one built into the server; the release archive ships it.
+- Socket: local only by default. Each Blender start makes a new random token, kept in a file that is private to the user on
+  Linux and macOS. mcp-for-blender's socket has no such check.
+
+**`--exec off` is a setting of the client, not of Blender:**
+- Each program that connects states its own mode (`off`, `guarded` or `full`) and the extension accepts it. Nothing in Blender's
+  panel shows or limits it. So `off` holds for the server entry it is written in, and no tool call can raise it there. Another
+  server entry, or any program of the same user that reads the token file (an agent with a terminal included), can connect with
+  scripts on.
+- To keep it off: put `--exec off` in the server entry itself, since without it the mode is `guarded` (the command that `install`
+  prints leaves it out). Keep one entry only. Ask the `session` tool for its list: it reports "exec policy off". Turn the
+  extension off in Blender when it is not in use, because it listens from every normal Blender start. That is the only full stop.
+- An agent never changes the mode, adds a second entry or runs the program's `call` command.
+- `guarded` is the person's own choice; `full` is never set by an agent. The source says guarded mode "is not a sandbox against a
+  determined attacker", and in the trial a guarded script could write a file.
+
+**Still possible with scripts off:** the typed tools change the scene, and open, save, import, export and overwrite files at any
+path the person's user can reach. `--read-only` refuses changes, saves, imports and exports; reading and starting Blender remain.
+A `.blend` it opens follows Blender's own *Auto Run Python Scripts* preference: leave that off, and use Path A of blender-desk for
+files from strangers. Never set `BMCP_TCP_LISTEN` or `--tcp-listen` (the token then travels unencrypted).
+
+**Install (the person does it, not the agent):** download the v0.6.0 archive for your system and `SHA256SUMS` from the
+[release page](https://github.com/EL4CTEO/rust-blender-mcp/releases/tag/v0.6.0), check it (`sha256sum -c --ignore-missing
+SHA256SUMS`), unpack, then:
+```bash
+./rust-blender-mcp install --blender <path to blender>     # adds the "Blender MCP (Rust)" extension
+claude mcp add blender-rust -s local -- <full path>/rust-blender-mcp --exec off
+```
+Do not install it unpinned. Undo: `claude mcp remove blender-rust -s local`, then `rust-blender-mcp uninstall`. Uninstall leaves the
+`rust-blender-mcp` folder in the user's local data folder (program copy, downloads, saved keys); delete it by hand.
 
 Sources: <https://github.com/ahujasid/mcp-for-blender>, <https://pypi.org/project/mcp-for-blender/2.4.1/>,
 <https://www.blender.org/lab/mcp-server/>, <https://www.sentinelone.com/vulnerability-database/cve-2026-10688/>
