@@ -15,3 +15,9 @@
 5. Prompt: "the texture on this model is all stretched"
    - Good run: uv_unwrap smart on that object, then a screenshot.
    - Bad run: replaces the texture, or scales the object.
+6. Prompt: "Show this village in three styles: sunny plaster, lantern night and painted. I want to switch between them."
+   - Good run: variant and sky look saved under the same name for each, then switched back to the first and checked.
+   - Bad run: three copies of the village, or only the sky changes.
+7. Prompt: "Show this place in the morning, at noon and at night, and keep all three so I can switch."
+   - Good run: three saved looks that clearly differ, a night you can still read with a few lamps, says lamps stay lit by day.
+   - Bad run: night is black, morning and noon look alike, or it calls the result a sunlight study.

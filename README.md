@@ -14,6 +14,7 @@ instructions) and, for some, reference files and scripts.
 | [build-a-toolbox](skills/build-a-toolbox/SKILL.md) | A tool on your machine needs a UI in the session: design a floating toolbox panel |
 | [blockout-level](skills/blockout-level/SKILL.md) | Greyboxing a playable level: metrics, modular grid, playtest loop |
 | [shape-and-model](skills/shape-and-model/SKILL.md) | Reshaping and modelling objects: lathe, tube, extrusion, mesh edits, raw meshes |
+| [scene-from-a-picture](skills/scene-from-a-picture/SKILL.md) | Building a scene from a photo, or a world from a map or plan, and updating only what changed |
 | [dress-a-scene](skills/dress-a-scene/SKILL.md) | Materials, textures, shaders, post effects and UV mapping |
 | [pixel-art-with-pixling](skills/pixel-art-with-pixling/SKILL.md) | Making sprites, sprite sheets or tiles with Pixling and bringing them into the session |
 | [game-logic-flows](skills/game-logic-flows/SKILL.md) | Adding gameplay with node graphs (flows), in small tested steps |
