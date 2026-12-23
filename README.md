@@ -16,6 +16,7 @@ instructions) and, for some, reference files and scripts.
 | [shape-and-model](skills/shape-and-model/SKILL.md) | Reshaping and modelling objects: lathe, tube, extrusion, mesh edits, raw meshes |
 | [scene-from-a-picture](skills/scene-from-a-picture/SKILL.md) | Building a scene from a photo, or a world from a map or plan, and updating only what changed |
 | [dress-a-scene](skills/dress-a-scene/SKILL.md) | Materials, textures, shaders, post effects and UV mapping |
+| [outdoor-scene](skills/outdoor-scene/SKILL.md) | A realistic camp, forest or landscape in fixed steps: relief that props sit in, scanned nature, fire, light shafts, an evening look |
 | [pixel-art-with-pixling](skills/pixel-art-with-pixling/SKILL.md) | Making sprites, sprite sheets or tiles with Pixling and bringing them into the session |
 | [game-logic-flows](skills/game-logic-flows/SKILL.md) | Adding gameplay with node graphs (flows), in small tested steps |
 | [use-community-kits](skills/use-community-kits/SKILL.md) | A common mechanic may already exist as a community kit: search, read the listing, suggest it on the person's card (2.5.0+) |
