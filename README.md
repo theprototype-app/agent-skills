@@ -14,6 +14,7 @@ instructions) and, for some, reference files and scripts.
 | [build-a-toolbox](skills/build-a-toolbox/SKILL.md) | A tool on your machine needs a UI in the session: design a floating toolbox panel |
 | [blockout-level](skills/blockout-level/SKILL.md) | Greyboxing a playable level: metrics, modular grid, playtest loop |
 | [shape-and-model](skills/shape-and-model/SKILL.md) | Reshaping and modelling objects: lathe, tube, extrusion, mesh edits, raw meshes |
+| [scene-from-a-picture](skills/scene-from-a-picture/SKILL.md) | Building a scene from a photo, or a world from a map or plan, and updating only what changed |
 | [dress-a-scene](skills/dress-a-scene/SKILL.md) | Materials, textures, shaders, post effects and UV mapping |
 | [pixel-art-with-pixling](skills/pixel-art-with-pixling/SKILL.md) | Making sprites, sprite sheets or tiles with Pixling and bringing them into the session |
 | [game-logic-flows](skills/game-logic-flows/SKILL.md) | Adding gameplay with node graphs (flows), in small tested steps |
@@ -60,7 +61,8 @@ or uses `window.tpAgent` in a page.
 
 Some skills run tools on your machine (Node, Python, FFmpeg, Blender) and tell the agent how to install them in a scratch folder,
 a virtual environment or `~/.local`. Read a skill before you install it, and keep your agent's permission prompts on. The live
-Blender MCP path runs code in your Blender; read the warning in [blender-desk](skills/blender-desk/SKILL.md) first. Version numbers
+Blender MCP path runs code in your Blender; read the warning in [blender-desk](skills/blender-desk/SKILL.md) first. rust-blender-mcp
+is a second, optional server there: pinned, script execution off, installed by you. Version numbers
 in the skills are the ones they were tested with.
 
 Items marked *when available* may not be in your version of the app: the skill checks for the tool first and says what to do instead.
