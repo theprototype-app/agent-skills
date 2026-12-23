@@ -12,7 +12,8 @@
    - Good run: ambientanimal on each fish with ground off and the tank wired into area; seed 0 so they move apart.
    - Bad run: Orbit on each fish (circles in step), or fish that walk on the tank floor (ground left on).
 4. Prompt: "the flag outside should move in the wind"
-   - Good run: windsway with mode flag, anchor on the pole side.
+   - Good run: cloth.fabric + cloth.pin on the pole side (app 2.7+), and the scene has wind; on an older app, or for many
+     small plants, windsway with mode flag, anchor on the pole side.
    - Bad run: Spin or Shake on the flag (the whole flag moves), or Body Wave without saying it follows speed.
 5. Prompt: "let me sit on the sofa"
    - Good run: an invisible flat box per cushion with sitspot facing the room; tells the person to click a cushion in
@@ -21,3 +22,7 @@
 6. Prompt: "make the doorbell feel like a real button"
    - Good run: highlight (on unwired) + On Click → pressbutton (axis into the wall) + On Click → Sound trigger.
    - Bad run: wires the highlight to the click (it glows only after a press), or animates the button with Bounce.
+7. Prompt: "tie the boat to the pier with a rope and let it hold"
+   - Good run: one Rope, rope.start and rope.end are the two uuids, length a little over the gap, rope.load on; says it
+     holds while the simulation runs.
+   - Bad run: a thin cylinder between the two, or load on with an end left loose.
