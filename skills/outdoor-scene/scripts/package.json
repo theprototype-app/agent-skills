@@ -1,0 +1,15 @@
+{
+  "name": "outdoor-scene-scripts",
+  "private": true,
+  "description": "Bakes ground, forest, light shafts and fire as .glb files for theprototype.app",
+  "scripts": {
+    "scans": "node get-scans.cjs",
+    "bake": "node ground.cjs && node forest.cjs && node beams.cjs && node fire.cjs"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.34.0",
+    "three": "^0.187.0"
+  }
+}

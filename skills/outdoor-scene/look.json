@@ -1,0 +1,255 @@
+{
+	"sky": {
+		"hdri": {
+			"name": "<a CC0 dusk or sunset sky>",
+			"intensity": 1.0
+		},
+		"fog": {
+			"color": "#a3929a",
+			"near": 14,
+			"far": 430
+		},
+		"exposure": 1.15
+	},
+	"light": {
+		"sun": {
+			"color": "#ffb27a",
+			"intensity": 2.8,
+			"direction": [
+				-0.72,
+				-0.5,
+				0.49
+			]
+		},
+		"ambient": {
+			"sky": "#7f9be0",
+			"ground": "#33402c",
+			"intensity": 0.75
+		},
+		"shadowQuality": "soft",
+		"add": [
+			{
+				"kind": "directional",
+				"color": "#a9bcff",
+				"intensity": 0.5,
+				"position": [
+					-4,
+					7,
+					10
+				]
+			}
+		]
+	},
+	"post": [
+		{
+			"kind": "ao",
+			"params": {
+				"aoRadius": 0.7,
+				"intensity": 3.5,
+				"quality": "high",
+				"halfRes": "off"
+			}
+		},
+		{
+			"kind": "bloom",
+			"params": {
+				"intensity": 0.7,
+				"luminanceThreshold": 0.85,
+				"radius": 0.7
+			}
+		},
+		{
+			"kind": "tonemapping",
+			"params": {
+				"mode": "ACES_FILMIC"
+			}
+		},
+		{
+			"kind": "huesaturation",
+			"params": {
+				"saturation": 0.04
+			}
+		},
+		{
+			"kind": "vignette",
+			"params": {
+				"offset": 0.35,
+				"darkness": 0.55
+			}
+		}
+	],
+	"lamps": [
+		{
+			"name": "Fire light",
+			"light": "point",
+			"color": "#ff8a3c",
+			"intensity": 70,
+			"distance": 24,
+			"position": [
+				0,
+				0.95,
+				0.4
+			],
+			"castShadow": true
+		},
+		{
+			"name": "Lantern light",
+			"light": "point",
+			"color": "#ffc46a",
+			"intensity": 5.5,
+			"distance": 6,
+			"position": [
+				1.5,
+				0.26,
+				2.85
+			]
+		},
+		{
+			"name": "Tent light",
+			"light": "point",
+			"color": "#ffb060",
+			"intensity": 3.5,
+			"distance": 4,
+			"position": [
+				-2.8,
+				0.7,
+				-1.7
+			]
+		}
+	],
+	"fx": [
+		{
+			"preset": "fire",
+			"name": "Fire sparks",
+			"position": [
+				0,
+				0.2,
+				0.4
+			],
+			"overrides": {
+				"count": 30,
+				"sizeStart": 0.12,
+				"sizeEnd": 0.02,
+				"speed": 1.3,
+				"opacity": 0.5
+			}
+		},
+		{
+			"preset": "sparks",
+			"name": "Embers",
+			"position": [
+				0,
+				0.55,
+				0.4
+			],
+			"overrides": {
+				"mode": "continuous",
+				"count": 70,
+				"lifetime": 4.2,
+				"lifeJitter": 0.5,
+				"shape": "cone",
+				"angle": 26,
+				"radius": 0.16,
+				"speed": 0.75,
+				"speedJitter": 0.6,
+				"gravity": 0.22,
+				"drag": 0.25,
+				"turbulence": 1.1,
+				"sizeStart": 0.035,
+				"sizeEnd": 0.012,
+				"colorStart": "#ffd08a",
+				"colorEnd": "#ff4d12",
+				"opacity": 1,
+				"fadeIn": 0.04,
+				"fadeOut": 0.5,
+				"render": "points",
+				"sprite": "dot",
+				"blending": "additive"
+			}
+		},
+		{
+			"preset": "smoke",
+			"name": "Fire smoke",
+			"position": [
+				0,
+				1.1,
+				0.4
+			],
+			"overrides": {
+				"count": 46,
+				"lifetime": 6,
+				"speed": 0.7,
+				"gravity": 0.12,
+				"sizeStart": 0.35,
+				"sizeEnd": 2.2,
+				"opacity": 0.1,
+				"colorStart": "#c9a58c",
+				"colorEnd": "#77788c",
+				"turbulence": 0.5
+			}
+		},
+		{
+			"preset": "fireflies",
+			"name": "Fireflies near",
+			"position": [
+				0,
+				0.9,
+				0.6
+			],
+			"overrides": {
+				"count": 26,
+				"radius": 4.6,
+				"sizeStart": 0.06,
+				"sizeEnd": 0.05,
+				"lifetime": 6,
+				"colorStart": "#fff0a0",
+				"colorEnd": "#d6ff6a",
+				"opacity": 1
+			}
+		},
+		{
+			"preset": "fireflies",
+			"name": "Fireflies far",
+			"position": [
+				0,
+				1.4,
+				-7
+			],
+			"overrides": {
+				"count": 70,
+				"radius": 9,
+				"sizeStart": 0.085,
+				"sizeEnd": 0.065,
+				"lifetime": 7,
+				"colorStart": "#fff0a0",
+				"colorEnd": "#c8ff70",
+				"opacity": 1
+			}
+		},
+		{
+			"preset": "sparkles",
+			"name": "Dust in the light",
+			"position": [
+				0.4,
+				1.1,
+				1.2
+			],
+			"overrides": {
+				"count": 110,
+				"radius": 3.4,
+				"lifetime": 9,
+				"speed": 0.05,
+				"gravity": 0.01,
+				"turbulence": 0.35,
+				"sizeStart": 0.018,
+				"sizeEnd": 0.014,
+				"sprite": "dot",
+				"colorStart": "#ffd9a0",
+				"colorEnd": "#ffb870",
+				"opacity": 0.55,
+				"fadeIn": 0.3,
+				"fadeOut": 0.4
+			}
+		}
+	]
+}
