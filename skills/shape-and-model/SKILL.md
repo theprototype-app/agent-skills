@@ -110,6 +110,9 @@ rebuilds it in place (same uuid and transform). `what_can_you_do {recipe: "param
 ## Pitfalls
 - Rotate about a joint with `set_pivot`, never by moving the object to fake it: clips, Spin nodes and later
   `update_objects` rotations all turn about the pivot.
+- `group_objects` puts the group's pivot in the middle of its parts. For an animal or anything that walks or
+  stands, move it to the ground under its feet first (`set_pivot` `{updates: [{uuid, preset: "bottom"}]}` on
+  the group): a walk places it by the pivot.
 - After `edit_mesh` (or Edit Mesh / sculpting by a person) the object is hand-edited: `set_geometry` refuses
   without `force: true`, and with it the hand edits are lost. Ask before forcing on someone else's work.
 - `edit_mesh` selections are in the object's own space; a scaled or rotated object still uses its local axes.
